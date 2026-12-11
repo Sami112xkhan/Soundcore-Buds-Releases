@@ -1,0 +1,14 @@
+name: Soundcore Buds release published
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  stable:
+    if: "!github.event.release.prerelease"
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'A stable version is ready to deploy from the default branch.'
