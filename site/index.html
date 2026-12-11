@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101721">
+  <meta name="description" content="Download the latest version of Soundcore Buds for Mac.">
+  <title>Soundcore Buds for Mac</title>
+  <link rel="icon" href="./app-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f1f6ff;
+      background: #101721;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 10%, #3f5d7a, transparent 52%),
+        radial-gradient(ellipse at 90% 80%, #24213a, transparent 48%),
+        #101721;
+      padding: 24px;
+    }
+    main {
+      width: min(100%, 580px);
+      text-align: center;
+      padding: clamp(32px, 8vw, 72px) 24px;
+      border: 1px solid #b7d6ff33;
+      border-radius: 38px;
+      background: linear-gradient(145deg, #d2e7ff17, #0b101c72 65%);
+      box-shadow: 0 36px 100px #060b17a0, inset 0 1px #dcf1ff25;
+    }
+    img { display: block; width: 128px; height: 128px; margin: 0 auto 22px; }
+    h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 4rem); letter-spacing: -0.055em; line-height: 1.02; }
+    p { color: #c9d5e6; line-height: 1.52; margin: 15px auto 0; max-width: 35ch; }
+    .download {
+      display: inline-block;
+      margin: 30px auto 0;
+      border-radius: 100px;
+      padding: 14px 22px;
+      color: #081928;
+      background: #b9dfff;
+      font-weight: 650;
+      text-decoration: none;
+      box-shadow: inset 0 1px #fff9, 0 7px 26px #77bdff30;
+      transition: background-color 160ms ease, transform 160ms ease;
+    }
+    .download:hover { transform: translateY(-2px); background: #d9eeff; }
+    .download:active { transform: translateY(0); }
+    a:focus-visible { outline: 2px solid #edf6ff; outline-offset: 4px; }
+    .release { font-size: .85rem; margin-top: 12px; }
+    footer { margin-top: 28px; color: #abbad0; font-size: .85rem; }
+    footer a { color: #d7e9fc; text-underline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .download { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="./app-icon.png" alt="" width="128" height="128">
+    <h1>Soundcore Buds</h1>
+    <p>Check earbud batteries, switch listening modes, and adjust volume and brightness from your Mac.</p>
+    <a class="download" href="./Soundcore-Buds.dmg" download>Download for Mac</a>
+    <p class="release">Version __LATEST_VERSION__ · Apple silicon · macOS 26 or later</p>
+    <footer>Created by <a href="https://samikhan.in">Sami Ullah Khan</a></footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+name: Soundcore Buds download page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/download-page.yml'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: soundcore-download-page
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - name: Stage latest stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir _site
+          cp site/app-icon.png _site/
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > latest.json
+          python3 - <<'PYTHON'
+          import json, re
+          from pathlib import Path
+          import os
+          import subprocess
+
+          release = json.loads(Path("latest.json").read_text())
+          tag = release["tag_name"]
+          if release["draft"] or release["prerelease"] or not re.fullmatch(r"v?[0-9]+(?:\.[0-9]+)+", tag):
+              raise SystemExit("The latest release must have a stable version tag.")
+          names = {asset["name"] for asset in release["assets"]}
+          disk_images = [name for name in names if re.fullmatch(r"Soundcore-Buds(?:-[0-9]+(?:\.[0-9]+)+)?\.dmg", name)]
+          update = "Soundcore-Buds.soundcore-update"
+          if len(disk_images) != 1 or update not in names:
+              raise SystemExit("Publish one Soundcore Buds DMG and the signed update package together.")
+          for name, target in [(disk_images[0], "Soundcore-Buds.dmg"), (update, update)]:
+              subprocess.run(["gh", "release", "download", tag, "--repo", os.environ["GITHUB_REPOSITORY"],
+                              "--pattern", name, "--output", str(Path("_site") / target)], check=True)
+          template = Path("site/index.html").read_text()
+          Path("_site/index.html").write_text(template.replace("__LATEST_VERSION__", tag.removeprefix("v")))
+          PYTHON
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deploy
